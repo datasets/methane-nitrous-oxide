@@ -1,0 +1,122 @@
+{
+  "name": "methane-nitrous-oxide",
+  "title": "Methane and Nitrous Oxide in the Atmosphere",
+  "description": "Global average methane and nitrous oxide in the air, monthly since 1983 and 2001, from NOAA's sampling network. Methane rose at a record pace in 2021, then in 2025 at its slowest since 2006.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "methane concentration",
+    "atmospheric methane",
+    "methane ppb",
+    "methane growth rate",
+    "nitrous oxide concentration",
+    "atmospheric nitrous oxide",
+    "N2O ppb",
+    "CH4 global average",
+    "greenhouse gases",
+    "NOAA Global Monitoring Laboratory"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Work of the US federal government (NOAA), public domain; NOAA GML asks users to credit it: \"These data are made freely available to the public and the scientific community ... please include relevant citation text in publications.\"",
+      "path": "https://gml.noaa.gov/ccgg/trends_ch4/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "NOAA Global Monitoring Laboratory, Trends in Atmospheric Methane (global monthly means, annual means and growth rates)",
+      "path": "https://gml.noaa.gov/ccgg/trends_ch4/"
+    },
+    {
+      "title": "NOAA Global Monitoring Laboratory, Trends in Atmospheric Nitrous Oxide",
+      "path": "https://gml.noaa.gov/ccgg/trends_n2o/"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "annual": { "key": "year", "dateField": "year" },
+        "methane-monthly": { "key": "date", "dateField": "date" },
+        "nitrous-oxide-monthly": { "key": "date", "dateField": "date" }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "annual",
+      "path": "data/annual.csv",
+      "title": "Global annual mean and yearly increase of methane and nitrous oxide",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": ["year"],
+        "fields": [
+          { "name": "year", "type": "year", "description": "Calendar year." },
+          { "name": "methane_ppb", "type": "number", "description": "Global annual mean methane, parts per billion (nanomol per mol of dry air). From 1984." },
+          { "name": "methane_growth_ppb", "type": "number", "description": "Increase in global methane during the year, ppb (NOAA's annual growth rate: the change in the deseasonalised trend from 1 January to 1 January of the next year)." },
+          { "name": "methane_growth_uncertainty_ppb", "type": "number", "description": "Uncertainty of the methane increase, ppb." },
+          { "name": "nitrous_oxide_ppb", "type": "number", "description": "Global annual mean nitrous oxide, ppb. From 2001; blank before." },
+          { "name": "nitrous_oxide_growth_ppb", "type": "number", "description": "Increase in global nitrous oxide during the year, ppb. From 2001; blank before." },
+          { "name": "nitrous_oxide_growth_uncertainty_ppb", "type": "number", "description": "Uncertainty of the nitrous oxide increase, ppb." }
+        ]
+      }
+    },
+    {
+      "name": "methane-monthly",
+      "path": "data/methane-monthly.csv",
+      "title": "Global monthly mean methane, from July 1983",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": ["date"],
+        "fields": [
+          { "name": "date", "type": "date", "description": "Month, as its first day." },
+          { "name": "concentration_ppb", "type": "number", "description": "Global monthly mean methane, ppb." },
+          { "name": "uncertainty_ppb", "type": "number", "description": "Uncertainty of the monthly mean, ppb. Blank for recent months where NOAA has not yet computed it." },
+          { "name": "trend_ppb", "type": "number", "description": "Deseasonalised trend: the monthly value with the average seasonal cycle removed, ppb." }
+        ]
+      }
+    },
+    {
+      "name": "nitrous-oxide-monthly",
+      "path": "data/nitrous-oxide-monthly.csv",
+      "title": "Global monthly mean nitrous oxide, from January 2001",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": ["date"],
+        "fields": [
+          { "name": "date", "type": "date", "description": "Month, as its first day." },
+          { "name": "concentration_ppb", "type": "number", "description": "Global monthly mean nitrous oxide, ppb." },
+          { "name": "uncertainty_ppb", "type": "number", "description": "Uncertainty of the monthly mean, ppb. Blank for recent months where NOAA has not yet computed it." },
+          { "name": "trend_ppb", "type": "number", "description": "Deseasonalised trend: the monthly value with the average seasonal cycle removed, ppb." }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "methane-growth",
+      "title": "Methane grew at a record pace in 2021, and in 2025 at its slowest since 2006",
+      "description": "Increase in global average methane in each year, in parts per billion. It peaked at about 18 ppb in 2021 and fell to about 4 ppb in 2025. The near-zero years around 2000 to 2006 were a pause before the rise resumed.",
+      "resourceName": "annual",
+      "specType": "plot",
+      "spec": {
+        "height": 380,
+        "marginLeft": 56,
+        "x": { "label": null, "tickFormat": "d", "ticks": [1985, 1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025] },
+        "y": { "grid": true, "label": "Increase in the year (ppb)" },
+        "marks": [
+          { "type": "barY", "x": "year", "y": "methane_growth_ppb", "fill": "#111827" },
+          { "type": "ruleY", "staticData": [0] },
+          { "type": "text", "staticData": [{ "year": 2021, "v": 17.7, "label": "2021: 17.7" }], "x": "year", "y": "v", "text": "label", "dy": -10, "textAnchor": "end" },
+          { "type": "text", "staticData": [{ "year": 2025, "v": 4.37, "label": "2025: 4.4" }], "x": "year", "y": "v", "text": "label", "dy": -10, "textAnchor": "middle" }
+        ]
+      }
+    }
+  ]
+}
