@@ -1,4 +1,4 @@
-Methane in the air rose at a record 17.7 parts per billion in 2021, then slowed to 4.4 ppb in 2025, its slowest rise since 2006. This dataset gives the global average of methane, monthly since July 1983, and of nitrous oxide, monthly since 2001, with annual means and how much each gas rose in each year, from NOAA's global air sampling network. Methane and nitrous oxide are the second and third most important greenhouse gases made by people, after carbon dioxide ([co2-ppm](https://datahub.io/core/co2-ppm)).
+Methane in the air rose at a record 17.7 parts per billion in 2021, then slowed to 4.4 ppb in 2025, its slowest rise since 2006. This dataset gives the global average of methane, monthly since July 1983, and of nitrous oxide, monthly since 2001, with annual means and how much each gas rose in each year, from NOAA's global air sampling network. Methane and nitrous oxide are the second and third largest contributors to human-caused warming, after carbon dioxide ([co2-ppm](https://datahub.io/core/co2-ppm)).
 
 ## What stands out
 
@@ -12,7 +12,7 @@ Methane in the air rose at a record 17.7 parts per billion in 2021, then slowed 
 - `data/methane-monthly.csv`: global monthly mean methane from July 1983, with its uncertainty and the deseasonalised trend.
 - `data/nitrous-oxide-monthly.csv`: the same for nitrous oxide from January 2001.
 
-Values are mole fractions in dry air in parts per billion (ppb). Methane swings by about 10 ppb over the year, highest in the northern winter, so compare the trend column or the same month across years.
+Values are mole fractions in dry air in parts per billion (ppb). Methane swings by about 15 ppb over the year, peaking around November, so compare the trend column or the same month across years.
 
 ## Method
 

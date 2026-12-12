@@ -3,11 +3,12 @@
 import { writeFileSync, mkdirSync } from "node:fs";
 
 const BASE = "https://gml.noaa.gov/webdata/ccgg/trends";
+const UA = "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.io)";
 const GASES = { methane: "ch4", nitrous_oxide: "n2o" };
 
 async function fetchTable(gas, kind) {
   const url = `${BASE}/${gas}/${gas}_${kind}_gl.csv`;
-  const res = await fetch(url);
+  const res = await fetch(url, { headers: { "User-Agent": UA } });
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
   const text = await res.text();
   mkdirSync("archive", { recursive: true });
