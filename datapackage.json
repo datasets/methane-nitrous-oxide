@@ -39,9 +39,18 @@
     "workflow": ".github/workflows/update.yml",
     "gate": {
       "resources": {
-        "annual": { "key": "year", "dateField": "year" },
-        "methane-monthly": { "key": "date", "dateField": "date" },
-        "nitrous-oxide-monthly": { "key": "date", "dateField": "date" }
+        "annual": {
+          "key": "year",
+          "dateField": "year"
+        },
+        "methane-monthly": {
+          "key": "date",
+          "dateField": "date"
+        },
+        "nitrous-oxide-monthly": {
+          "key": "date",
+          "dateField": "date"
+        }
       }
     }
   },
@@ -53,15 +62,45 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "schema": {
-        "primaryKey": ["year"],
+        "primaryKey": [
+          "year"
+        ],
         "fields": [
-          { "name": "year", "type": "year", "description": "Calendar year." },
-          { "name": "methane_ppb", "type": "number", "description": "Global annual mean methane, parts per billion (nanomol per mol of dry air). From 1984." },
-          { "name": "methane_growth_ppb", "type": "number", "description": "Increase in global methane during the year, ppb (NOAA's annual growth rate: the change in the deseasonalised trend from 1 January to 1 January of the next year)." },
-          { "name": "methane_growth_uncertainty_ppb", "type": "number", "description": "Uncertainty of the methane increase, ppb." },
-          { "name": "nitrous_oxide_ppb", "type": "number", "description": "Global annual mean nitrous oxide, ppb. From 2001; blank before." },
-          { "name": "nitrous_oxide_growth_ppb", "type": "number", "description": "Increase in global nitrous oxide during the year, ppb. From 2001; blank before." },
-          { "name": "nitrous_oxide_growth_uncertainty_ppb", "type": "number", "description": "Uncertainty of the nitrous oxide increase, ppb." }
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year."
+          },
+          {
+            "name": "methane_ppb",
+            "type": "number",
+            "description": "Global annual mean methane, parts per billion (nanomol per mol of dry air). From 1984."
+          },
+          {
+            "name": "methane_growth_ppb",
+            "type": "number",
+            "description": "Increase in global methane during the year, ppb (NOAA's annual growth rate: the change in the deseasonalised trend from 1 January to 1 January of the next year)."
+          },
+          {
+            "name": "methane_growth_uncertainty_ppb",
+            "type": "number",
+            "description": "Uncertainty of the methane increase, ppb."
+          },
+          {
+            "name": "nitrous_oxide_ppb",
+            "type": "number",
+            "description": "Global annual mean nitrous oxide, ppb. From 2001; blank before."
+          },
+          {
+            "name": "nitrous_oxide_growth_ppb",
+            "type": "number",
+            "description": "Increase in global nitrous oxide during the year, ppb. From 2001; blank before."
+          },
+          {
+            "name": "nitrous_oxide_growth_uncertainty_ppb",
+            "type": "number",
+            "description": "Uncertainty of the nitrous oxide increase, ppb."
+          }
         ]
       }
     },
@@ -72,12 +111,30 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "schema": {
-        "primaryKey": ["date"],
+        "primaryKey": [
+          "date"
+        ],
         "fields": [
-          { "name": "date", "type": "date", "description": "Month, as its first day." },
-          { "name": "concentration_ppb", "type": "number", "description": "Global monthly mean methane, ppb." },
-          { "name": "uncertainty_ppb", "type": "number", "description": "Uncertainty of the monthly mean, ppb. Blank for recent months where NOAA has not yet computed it." },
-          { "name": "trend_ppb", "type": "number", "description": "Deseasonalised trend: the monthly value with the average seasonal cycle removed, ppb." }
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Month, as its first day."
+          },
+          {
+            "name": "concentration_ppb",
+            "type": "number",
+            "description": "Global monthly mean methane, ppb."
+          },
+          {
+            "name": "uncertainty_ppb",
+            "type": "number",
+            "description": "Uncertainty of the monthly mean, ppb. Blank for recent months where NOAA has not yet computed it."
+          },
+          {
+            "name": "trend_ppb",
+            "type": "number",
+            "description": "Deseasonalised trend: the monthly value with the average seasonal cycle removed, ppb."
+          }
         ]
       }
     },
@@ -88,12 +145,30 @@
       "mediatype": "text/csv",
       "encoding": "utf-8",
       "schema": {
-        "primaryKey": ["date"],
+        "primaryKey": [
+          "date"
+        ],
         "fields": [
-          { "name": "date", "type": "date", "description": "Month, as its first day." },
-          { "name": "concentration_ppb", "type": "number", "description": "Global monthly mean nitrous oxide, ppb." },
-          { "name": "uncertainty_ppb", "type": "number", "description": "Uncertainty of the monthly mean, ppb. Blank for recent months where NOAA has not yet computed it." },
-          { "name": "trend_ppb", "type": "number", "description": "Deseasonalised trend: the monthly value with the average seasonal cycle removed, ppb." }
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Month, as its first day."
+          },
+          {
+            "name": "concentration_ppb",
+            "type": "number",
+            "description": "Global monthly mean nitrous oxide, ppb."
+          },
+          {
+            "name": "uncertainty_ppb",
+            "type": "number",
+            "description": "Uncertainty of the monthly mean, ppb. Blank for recent months where NOAA has not yet computed it."
+          },
+          {
+            "name": "trend_ppb",
+            "type": "number",
+            "description": "Deseasonalised trend: the monthly value with the average seasonal cycle removed, ppb."
+          }
         ]
       }
     }
@@ -108,13 +183,57 @@
       "spec": {
         "height": 380,
         "marginLeft": 56,
-        "x": { "label": null, "tickFormat": "d", "ticks": [1985, 1990, 1995, 2000, 2005, 2010, 2015, 2020, 2025] },
-        "y": { "grid": true, "label": "Increase in the year (ppb)" },
+        "x": {
+          "label": null,
+          "tickFormat": "d"
+        },
+        "y": {
+          "grid": true,
+          "label": "Increase in the year (ppb)"
+        },
         "marks": [
-          { "type": "barY", "x": "year", "y": "methane_growth_ppb", "fill": "#111827" },
-          { "type": "ruleY", "staticData": [0] },
-          { "type": "text", "staticData": [{ "year": 2021, "v": 17.7, "label": "2021: 17.7" }], "x": "year", "y": "v", "text": "label", "dy": -10, "textAnchor": "end" },
-          { "type": "text", "staticData": [{ "year": 2025, "v": 4.37, "label": "2025: 4.4" }], "x": "year", "y": "v", "text": "label", "dy": -10, "textAnchor": "middle" }
+          {
+            "type": "ruleY",
+            "staticData": [
+              0
+            ]
+          },
+          {
+            "type": "line",
+            "x": "year",
+            "y": "methane_growth_ppb",
+            "stroke": "#111827"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2021,
+                "v": 17.7,
+                "label": "2021: 17.7"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": -10,
+            "textAnchor": "middle"
+          },
+          {
+            "type": "text",
+            "staticData": [
+              {
+                "year": 2025,
+                "v": 4.37,
+                "label": "2025: 4.4"
+              }
+            ],
+            "x": "year",
+            "y": "v",
+            "text": "label",
+            "dy": 14,
+            "textAnchor": "middle"
+          }
         ]
       }
     }
