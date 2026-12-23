@@ -1,4 +1,4 @@
-Methane in the air rose at a record 17.7 parts per billion in 2021, then slowed to 4.4 ppb in 2025, its slowest rise since 2006. This dataset gives the global average of methane, monthly since July 1983, and of nitrous oxide, monthly since 2001, with annual means and how much each gas rose in each year, from NOAA's global air sampling network. Methane and nitrous oxide are the second and third largest contributors to human-caused warming, after carbon dioxide ([co2-ppm](https://datahub.io/core/co2-ppm)).
+Methane in the air rose at a record 17.7 parts per billion in 2021, then slowed to 4.1 ppb in 2025, its slowest rise since 2006. This dataset gives the global average of methane, monthly since July 1983, and of nitrous oxide, monthly since 2001, with annual means and how much each gas rose in each year, from NOAA's global air sampling network. Methane and nitrous oxide are the second and third largest contributors to human-caused warming, after carbon dioxide ([co2-ppm](https://datahub.io/core/co2-ppm)).
 
 ## What stands out
 
@@ -20,11 +20,11 @@ NOAA's Global Monitoring Laboratory measures air samples collected at remote sit
 
 ## Source and licence
 
-NOAA Global Monitoring Laboratory, [Trends in Atmospheric Methane](https://gml.noaa.gov/ccgg/trends_ch4/) and [Trends in Atmospheric Nitrous Oxide](https://gml.noaa.gov/ccgg/trends_n2o/) (Lan, X., K.W. Thoning and E.J. Dlugokencky), global monthly means, annual means and annual growth rates, files `ch4_mm_gl.csv`, `ch4_annmean_gl.csv`, `ch4_gr_gl.csv` and the `n2o` equivalents at `https://gml.noaa.gov/webdata/ccgg/trends/`. First retrieved 12 December 2026 (NOAA file creation date 19 November 2026; data to August 2026).
+NOAA Global Monitoring Laboratory, [Trends in Atmospheric Methane](https://gml.noaa.gov/ccgg/trends_ch4/) and [Trends in Atmospheric Nitrous Oxide](https://gml.noaa.gov/ccgg/trends_n2o/) (Lan, X., K.W. Thoning and E.J. Dlugokencky), global monthly means, annual means and annual growth rates, files `ch4_mm_gl.csv`, `ch4_annmean_gl.csv`, `ch4_gr_gl.csv` and the `n2o` equivalents at `https://gml.noaa.gov/webdata/ccgg/trends/`. First retrieved 12 December 2026 (NOAA file creation date 16 December 2026; data to August 2026).
 
-The data are a work of the US federal government and in the public domain (`US-PD`). NOAA asks for credit, in the files' own words: "These data are made freely available to the public and the scientific community in the belief that their wide dissemination will lead to greater understanding and new scientific insights. To ensure that GML receives fair credit for their work please include relevant citation text in publications."
+The data are a work of the US federal government and in the public domain (`US-PD`). NOAA asks for credit, in the files' own words: "These data are made freely available to the public and the scientific community in the belief that their wide dissemination will lead to greater understanding and new scientific insights. To ensure that GML and partner labs (INSTAAR) receive fair credit for their work please include relevant citation text in publications."
 
-Cite as: Lan, X., Thoning, K.W. and Dlugokencky, E.J.: Trends in globally-averaged CH4, N2O, and SF6 determined from NOAA Global Monitoring Laboratory measurements. Version 2026-11. https://doi.org/10.15138/P8XG-AA10
+Cite as: Lan, X., Thoning, K.W. and Dlugokencky, E.J.: Trends in globally-averaged CH4, N2O, and SF6 determined from NOAA Global Monitoring Laboratory measurements. Version 2026-12. https://doi.org/10.15138/P8XG-AA10
 
 ## Upkeep
 
