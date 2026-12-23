@@ -1,7 +1,7 @@
 {
   "name": "methane-nitrous-oxide",
   "title": "Methane and Nitrous Oxide in the Atmosphere",
-  "description": "Global average methane and nitrous oxide in the air, monthly since 1983 and 2001, from NOAA's sampling network. Methane rose at a record pace in 2021, then in 2025 at its slowest since 2006.",
+  "description": "Methane in the air rose at a record pace in 2021, then in 2025 at its slowest since 2006. Global averages for methane every month since 1983 and nitrous oxide since 2001, from NOAA's sampling network.",
   "status": "monitored",
   "version": "2026.12.0",
   "keywords": [
